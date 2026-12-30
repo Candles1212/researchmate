@@ -9,7 +9,7 @@ const css=`<style>
 </style>`;
 const chrome=`<div id="rm">${section('admin')}${section('research')}</div>`;
 for(const f of fs.readdirSync('public')){
- if(!/^(setup|admin|paper|library)(-mobile)?\\.html$/.test(f))continue;
+ if(!/^(setup|workspace|admin|paper|library)(-mobile)?\\.html$/.test(f))continue;
  let html=fs.readFileSync('public/'+f,'utf8');
  if(!/<main[^>]*>[\\s\\S]*<\\/main>/.test(html))throw new Error('No main element in '+f);
  html=html.replace(/(<main[^>]*>)[\\s\\S]*?(<\\/main>)/,(_,a,b)=>a+chrome+b);
