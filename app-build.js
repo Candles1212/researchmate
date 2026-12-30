@@ -18,7 +18,7 @@ for(const f of fs.readdirSync('public')){
  if(mainStart<0||openEnd<0||mainEnd<0)throw new Error('No main element in '+f);
  html=html.slice(0,openEnd+1)+chrome+html.slice(mainEnd);
  const viewScript=`<script>(()=>{const p=location.pathname.split('/').pop()||'setup.html';const v=p.startsWith('admin')?'admin':p.startsWith('workspace')?'workspace':p.startsWith('paper')?'paper':p.startsWith('library')?'library':'home';const r=document.querySelector('#rm #research');const a=document.querySelector('#rm #admin');if(a)a.hidden=v!=='admin';if(r)r.hidden=v==='admin';['home','workspace','paper','library'].forEach(x=>{const e=document.querySelector('#rm #'+x+'View');if(e)e.hidden=x!==v});document.querySelectorAll('#rm .rm-tabs a').forEach(x=>x.classList.toggle('active',x.dataset.view===v));})();</script>`;
- const i=html.lastIndexOf('</body>');const tail=cssBlock+appScript+viewScript;
+ const i=html.lastIndexOf('</body>');const tail=css+appScript+viewScript;
  html=i<0?html+tail:html.slice(0,i)+tail+html.slice(i);
  fs.writeFileSync('public/'+f,html);
 }
