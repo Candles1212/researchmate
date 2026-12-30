@@ -2,6 +2,8 @@ const fs = require('fs');
 const fix = `<script>(()=>{
 const rm = document.querySelector('#rm');
 if (!rm) return;
+// stop the old page-navigation handler from reacting to working buttons
+rm.addEventListener('click', e => e.stopPropagation());
 const s = innerWidth < 768 ? '-mobile' : '';
 document.querySelectorAll('body *').forEach(el => { if (!el.children.length && el.textContent.trim() === 'EV') el.style.display = 'none'; });
 if (location.pathname.includes('paper')) {
