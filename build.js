@@ -114,7 +114,7 @@ zip.getEntries().forEach(function (entry) {
   var page = pages[base];
   if (!page) return;
   var html = entry.getData().toString('utf8');
-  var script = navigationScript(page, mobile);
+  var script = navigationScript(page, mobile) + '<script src="/runtime.js"></script>';
   var output = html.includes('</body>')
     ? html.replace('</body>', script + '</body>')
     : html + script;
