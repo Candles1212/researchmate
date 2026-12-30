@@ -1,0 +1,41 @@
+name: ResearchMate Build Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install
+      - name: Build all Stitch screens
+        run: npm run build
+      - name: Verify generated pages
+        run: |
+          test -f public/index.html
+          test -f public/signup.html
+          test -f public/reset-password.html
+          test -f public/history.html
+          test -f public/profile.html
+          test -f public/api-keys.html
+          test -f public/exports.html
+          test -f public/progress.html
+          test -f public/index-mobile.html
+          test -f public/signup-mobile.html
+          test -f public/reset-password-mobile.html
+          test -f public/history-mobile.html
+          test -f public/profile-mobile.html
+          test -f public/api-keys-mobile.html
+          test -f public/exports-mobile.html
+          test -f public/progress-mobile.html
+          echo "Required desktop and mobile routes generated."
